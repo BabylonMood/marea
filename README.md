@@ -1,51 +1,35 @@
-# Búsqueda laboral — Tracker (Google Sheets + Apps Script)
+# Job Application Tracker
 
-Tracker de búsqueda de trabajo en **Google Sheets + Google Apps Script**.
-Dos pestañas: una para cargar postulaciones y otra con un dashboard que
-muestra el resumen a simple vista.
+[English](README.md) · [Español](README.es.md)
 
-> Proyecto en **versión simplificada**: se eliminaron las pestañas
-> Calendario, Ayuda y Entrevistas. Todo vive en 2 pestañas.
+Tracking applications in a shared spreadsheet means copying, pasting and formatting the same columns over and over. This tracker adds a side form that writes into the sheet and a dashboard calculated automatically from what is already loaded. It is for one person organizing a job search or a team coordinating several candidates. Google Apps Script colors statuses, builds cards and bars by status and channel, lists upcoming interviews and alerts you on open if an interview is within 48 hours. Setup takes about three minutes on a blank Google Sheet and the deliverable is two tabs powered by Apps Script, Sheets and HTML.
 
-## 😴 Qué hace
+## What it does
 
-- **Postulaciones**: una fila por postulación con empresa, puesto, fecha,
-  canal, estado, salarios, próxima entrevista y notas. Los estados se
-  colorean solos y hay filtros automáticos por columna.
-- **Dashboard**: 4 tarjetas (total, este mes, en proceso, próximas
-  entrevistas), barras por estado y por canal, y la lista de entrevistas de
-  los próximos 7 días.
-- **Aviso automático**: al abrir la planilla, si tenés una entrevista dentro
-  de las próximas 48 h, te salta una alerta.
-- **Formulario lateral**: un menú `🚀 Búsqueda ▸ ➕ Nueva postulación` abre un
-  formulario desde donde carga cada postulación sin tocar la hoja.
+- **Applications** — one row per application with company, role, date, channel, status, salary, next interview and notes. Statuses color themselves and columns get automatic filters.
+- **Dashboard** — four cards (total, this month, in progress, upcoming interviews), bars by status and channel, and the next seven days of interviews.
+- **Automatic alert** — opening the sheet shows a warning when an interview is within 48 hours.
+- **Side form** — the `🚀 Search ▸ + New application` menu opens a form so you never touch the sheet directly.
 
-## 📦 Archivos
+> Simplified version: Calendar, Help and Interviews tabs were removed. Everything lives in two tabs.
 
-| Archivo | Qué hace |
-|---|---|
-| `Code.gs` | Lógica completa: menús, setup, dashboard, alertas, API para el formulario |
-| `postulacion.html` | Formulario lateral para cargar postulaciones |
-| `index.html` | Vista previa local (navegador) de cómo queda la planilla |
+## Files
 
-## 🚀 Instalación (3 minutos)
+| File | Purpose |
+| --- | --- |
+| `Code.gs` | Menus, setup, dashboard, alerts and the form API |
+| `postulacion.html` | Side form for new applications |
+| `index.html` | Local browser preview of the sheet layout |
 
-1. Andá a [sheets.new](https://sheets.new) y llamala "Búsqueda laboral".
-2. **Extensiones ▸ Apps Script**.
-3. Reemplazá el contenido de `Code.gs` con el de este proyecto.
-4. Click en **+** ▸ **HTML** → nombrá el archivo `postulacion` (sin extensión)
-   → pegá el contenido de `postulacion.html`.
-5. **Ctrl+S** y ejecutá la función `setupBuscador` (▶). Autorizá cuando lo pida.
-6. Volvé a la planilla: ya tenés las 2 pestañas listas.
+## Installation (about 3 minutes)
 
-> ⚠️ **Importante:** ejecutar `setupBuscador` borra las hojas existentes.
-> Correlo una sola vez sobre una planilla nueva.
+1. Create a new sheet at [sheets.new](https://sheets.new) and name it "Job search".
+2. Go to **Extensions ▸ Apps Script**.
+3. Replace `Code.gs` with the file from this repo.
+4. Click **+ ▸ HTML**, name the file `postulacion` (no extension) and paste `postulacion.html`.
+5. Save and run `setupBuscador` once. Approve the authorization prompt.
+6. Go back to the sheet: both tabs are ready.
 
-El formulario y el dashboard se actualizan solos. Para abrir el formulario
-en cualquier momento: menú **🚀 Búsqueda ▸ ➕ Nueva postulación**.
+> **Important:** running `setupBuscador` clears existing sheets. Only run it once on a new spreadsheet.
 
-## 🤔 Dónde ver el resultado
-
-Google Sheets no permite generar planillas desde texto; el repositorio trae
-`index.html` que podés abrir en el navegador (o ver online en GitHub Pages)
-para ver el diseño con datos de ejemplo antes de instalar el script.
+[Leer en español](README.es.md)
