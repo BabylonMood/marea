@@ -2,30 +2,47 @@
 <html>
 <head>
   <base target="_top">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --p: #4F46E5; --p2: #4338CA; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: #F5F3FF; padding: 14px; font-size: 13px; color: #1F2937; }
-    h3 { color: var(--p2); margin-bottom: 12px; font-size: 15px; }
+    :root { --mar:#1F8A8A; --mar2:#146B6B; --arena:#FBF6EE; --espuma:#EAF8F6; --sol:#F2B24A; --ink:#264042; --line:#D8E9E6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', system-ui, sans-serif; }
+    body { background: var(--arena); padding: 14px; font-size: 13px; color: var(--ink);
+      background-image: radial-gradient(circle at 90% 0%, rgba(242,178,74,.22) 0 60px, transparent 61px),
+                        radial-gradient(circle at 5% 100%, rgba(31,138,138,.10) 0 70px, transparent 71px); }
+    .head { display:flex; align-items:center; gap:10px; margin-bottom: 14px; }
+    .logo { width:36px; height:36px; border-radius:12px; background:linear-gradient(135deg,var(--mar),#2AA6A1); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:0 6px 14px -8px rgba(31,138,138,.7); }
+    h3 { font-family:'Baloo 2',cursive; color: var(--mar2); font-size: 20px; line-height:1; }
+    .sub { font-size:11px; color:#6f8486; font-weight:700; margin-top:2px; }
     .campo { margin-bottom: 10px; }
-    label { display: block; font-weight: 600; color: #374151; margin-bottom: 3px; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; }
-    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 13px; background: #FFF; }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--p); border-color: transparent; }
+    label { display: block; font-weight: 800; color: #557172; margin-bottom: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; }
+    input, select, textarea { width: 100%; padding: 9px 12px; border: 1.5px solid #DCEBE8; border-radius: 14px; font-size: 13px; background: #FFFDF9; color:var(--ink); transition: border .15s, box-shadow .15s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--mar); box-shadow: 0 0 0 4px rgba(31,138,138,.10); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .botones { display: flex; gap: 8px; margin-top: 14px; }
-    button { flex: 1; padding: 10px; border: 0; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .primario { background: var(--p); color: #FFF; }
-    .primario:hover { background: var(--p2); }
-    .secundario { background: #E5E7EB; color: #374151; }
-    .ok { background: #D1FAE5; color: #065F46; padding: 9px; border-radius: 8px; display: none; margin-top: 10px; font-weight: 600; font-size: 12px; }
+    button { flex: 1; padding: 11px; border: 0; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; font-family:'Nunito',sans-serif; transition: transform .08s, filter .15s; }
+    button:active { transform: scale(.98); }
+    .primario { background: linear-gradient(135deg,var(--mar),#2AA6A1); color: #FFF; box-shadow:0 8px 18px -10px rgba(31,138,138,.8); }
+    .primario:hover { filter: brightness(.96); }
+    .secundario { background: #F0EBE1; color: #5E6E64; }
+    .secundario:hover { background:#E8E1D4; }
+    .ok { padding: 10px 12px; border-radius: 14px; display: none; margin-top: 10px; font-weight: 700; font-size: 12px; }
+    .foot { margin-top:14px; text-align:center; font-size:10px; color:#8a9a98; }
   </style>
 </head>
 <body>
-  <h3>➕ Nueva postulación</h3>
+  <div class="head">
+    <div class="logo">🌊</div>
+    <div>
+      <h3>nueva postulación</h3>
+      <div class="sub">un paso más, a tu ritmo</div>
+    </div>
+  </div>
   <form id="f">
     <div class="row">
-      <div class="campo"><label>Empresa *</label><input id="empresa" required></div>
-      <div class="campo"><label>Puesto *</label><input id="puesto" required></div>
+      <div class="campo"><label>Empresa *</label><input id="empresa" required placeholder="Ej: Mercado Libre"></div>
+      <div class="campo"><label>Puesto *</label><input id="puesto" required placeholder="Ej: Project Manager"></div>
     </div>
     <div class="row">
       <div class="campo"><label>Fecha de envío</label><input id="fecha" type="date"></div>
@@ -36,16 +53,17 @@
       <div class="campo"><label>Próxima entrevista</label><input id="proxEntrevista" type="date"></div>
     </div>
     <div class="row">
-      <div class="campo"><label>Salario pretendido</label><input id="salarioPre" type="number" min="0" step="1000"></div>
-      <div class="campo"><label>Salario ofrecido</label><input id="salarioOf" type="number" min="0" step="1000"></div>
+      <div class="campo"><label>Salario pretendido</label><input id="salarioPre" type="number" min="0" step="1000" placeholder="0"></div>
+      <div class="campo"><label>Salario ofrecido</label><input id="salarioOf" type="number" min="0" step="1000" placeholder="0"></div>
     </div>
-    <div class="campo"><label>Notas</label><textarea id="notas" rows="2"></textarea></div>
+    <div class="campo"><label>Notas</label><textarea id="notas" rows="2" placeholder="Contacto, link, lo que quieras recordar..."></textarea></div>
     <div class="botones">
-      <button type="submit" class="primario">💾 Guardar</button>
-      <button type="button" class="secundario" onclick="limpiar()">Limpiar</button>
+      <button type="submit" class="primario">guardar postulación</button>
+      <button type="button" class="secundario" onclick="limpiar()">limpiar</button>
     </div>
   </form>
   <div class="ok" id="ok"></div>
+  <div class="foot">marea · tu búsqueda, con calma ☀️</div>
   <script>
     var CANALES = ['LinkedIn', 'Computrabajo', 'Portal de empresa', 'Email directo', 'Referencia', 'Otro'];
     var ESTADOS = ['Enviado', 'Visto', 'Entrevista', 'Prueba técnica', 'Oferta', 'Contratada', 'Rechazada', 'Sin respuesta', 'Descartada'];
@@ -82,16 +100,16 @@
       google.script.run
         .withSuccessHandler(function (r) {
           document.getElementById('ok').style.display = 'block';
-          document.getElementById('ok').style.background = '#D1FAE5';
-          document.getElementById('ok').style.color = '#065F46';
-          document.getElementById('ok').textContent = '✅ Guardada como #' + r.id + ' · ' + d.empresa;
+          document.getElementById('ok').style.background = '#EAF8F6';
+          document.getElementById('ok').style.color = '#146B6B';
+          document.getElementById('ok').textContent = '🌊 Guardada como #' + r.id + ' — ' + d.empresa;
           limpiar();
         })
         .withFailureHandler(function (err) {
           document.getElementById('ok').style.display = 'block';
           document.getElementById('ok').style.background = '#FEE2E2';
           document.getElementById('ok').style.color = '#991B1B';
-          document.getElementById('ok').textContent = '❌ ' + err.message;
+          document.getElementById('ok').textContent = '⚠️ ' + err.message;
         })
         .appendPostulacion(d);
     });

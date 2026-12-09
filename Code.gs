@@ -1,9 +1,9 @@
 var REG = 'Postulaciones';
 var DASH = 'Dashboard';
 var FILAS = 400;
-var PRIMARIO = '#4F46E5';
-var PRIMARIO_CLARO = '#EEF2FF';
-var TEXTO_CLARO = '#FFFFFF';
+var PRIMARIO = '#1F8A8A';
+var PRIMARIO_CLARO = '#EAF8F6';
+var TEXTO_CLARO = '#FFFDF8';
 var ESTADOS = ['Enviado', 'Visto', 'Entrevista', 'Prueba técnica', 'Oferta', 'Contratada', 'Rechazada', 'Sin respuesta', 'Descartada'];
 var ACTIVOS = ['Enviado', 'Visto', 'Entrevista', 'Prueba técnica'];
 var CANALES = ['LinkedIn', 'Computrabajo', 'Portal de empresa', 'Email directo', 'Referencia', 'Otro'];
@@ -139,8 +139,8 @@ function refreshUpcoming(sh) {
     var diff = Math.round((e.fecha - hoy) / 86400000);
     var cuando = diff === 0 ? 'HOY' : (diff === 1 ? 'MAÑANA' : Utilities.formatDate(e.fecha, tz, 'EEE d'));
     sh.getRange(20 + j, 1, 1, 8).merge().setValue('▶ ' + cuando + ' · ' + e.empresa);
-    if (diff <= 1) sh.getRange(20 + j, 1).setFontColor('#B45309').setFontWeight('bold').setBackground('#FEF3C7');
-    else sh.getRange(20 + j, 1).setFontColor('#4338CA');
+    if (diff <= 1) sh.getRange(20 + j, 1).setFontColor('#9A5B1A').setFontWeight('bold').setBackground('#FFF4D6');
+    else sh.getRange(20 + j, 1).setFontColor('#1F8A8A');
   });
 }
 

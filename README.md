@@ -1,35 +1,43 @@
-# Job Application Tracker
+# Marea
 
 [English](README.md) · [Español](README.es.md)
 
-Tracking applications in a shared spreadsheet means copying, pasting and formatting the same columns over and over. This tracker adds a side form that writes into the sheet and a dashboard calculated automatically from what is already loaded. It is for one person organizing a job search or a team coordinating several candidates. Google Apps Script colors statuses, builds cards and bars by status and channel, lists upcoming interviews and alerts you on open if an interview is within 48 hours. Setup takes about three minutes on a blank Google Sheet and the deliverable is two tabs powered by Apps Script, Sheets and HTML.
+**Marea** es un tracker de búsqueda laboral para Google Sheets. Te ayuda a llevar tus postulaciones sin perder el ritmo: un formulario lateral carga los datos y un dashboard se arma solo con lo que ya registraste.
 
-## What it does
+La idea: que buscar trabajo se sienta más ordenado y menos pesado. Constancia tranquila, un paso a la vez.
 
-- **Applications** — one row per application with company, role, date, channel, status, salary, next interview and notes. Statuses color themselves and columns get automatic filters.
-- **Dashboard** — four cards (total, this month, in progress, upcoming interviews), bars by status and channel, and the next seven days of interviews.
-- **Automatic alert** — opening the sheet shows a warning when an interview is within 48 hours.
-- **Side form** — the `🚀 Search ▸ + New application` menu opens a form so you never touch the sheet directly.
+## Qué hace
 
-> Simplified version: Calendar, Help and Interviews tabs were removed. Everything lives in two tabs.
+- **Postulaciones**: una fila por postulación con empresa, puesto, fecha, canal, estado, salarios, próxima entrevista y notas. Los estados se colorean solos y hay filtros automáticos.
+- **Dashboard**: tarjetas (total, este mes, en proceso, próximas entrevistas), barras por estado y canal, y las entrevistas de los próximos 7 días.
+- **Aviso automático**: al abrir la planilla salta una alerta si hay una entrevista dentro de las 48 horas.
+- **Formulario lateral**: el menú `🌊 Marea → ➕ Nueva postulación` abre un formulario sin tocar la hoja.
 
-## Files
+## Estilo
 
-| File | Purpose |
+Estética playera / calma: paleta mar, arena y sol, tipografía redondeada, y una interfaz amigable (sin perder claridad).
+
+## Archivos
+
+| Archivo | Qué hace |
 | --- | --- |
-| `Code.gs` | Menus, setup, dashboard, alerts and the form API |
-| `postulacion.html` | Side form for new applications |
-| `index.html` | Local browser preview of the sheet layout |
+| `Code.gs` | Menús, setup, dashboard, alertas y API del formulario |
+| `postulacion.html` | Formulario lateral de postulaciones |
+| `index.html` / `VISTA-PREVIA.html` | Vista previa local de la planilla |
 
-## Installation (about 3 minutes)
+## Instalación (unos 3 minutos)
 
-1. Create a new sheet at [sheets.new](https://sheets.new) and name it "Job search".
-2. Go to **Extensions ▸ Apps Script**.
-3. Replace `Code.gs` with the file from this repo.
-4. Click **+ ▸ HTML**, name the file `postulacion` (no extension) and paste `postulacion.html`.
-5. Save and run `setupBuscador` once. Approve the authorization prompt.
-6. Go back to the sheet: both tabs are ready.
+1. Creá una planilla en [sheets.new](https://sheets.new) y llamala "Marea".
+2. Andá a **Extensiones → Apps Script**.
+3. Reemplazá `Code.gs` por el de este repo.
+4. Click en **+ → HTML**, nombrá el archivo `postulacion` (sin extensión) y pegá `postulacion.html`.
+5. Guardá y ejecutá una sola vez `setupBuscador`. Autorizá cuando lo pida.
+6. Volvé a la planilla: ya tenés las dos pestañas listas.
 
-> **Important:** running `setupBuscador` clears existing sheets. Only run it once on a new spreadsheet.
+> **Importante:** ejecutar `setupBuscador` borra las hojas existentes. Correlo solo sobre una planilla nueva.
 
-[Leer en español](README.es.md)
+## Propiedad y uso
+
+Copyright (c) 2027 Iara Carrero. Todos los derechos reservados.
+
+Este proyecto y su contenido son propiedad de Iara Carrero. No se permite su copia, modificación, redistribución ni uso sin autorización escrita previa.

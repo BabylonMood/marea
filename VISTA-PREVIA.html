@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marea — tu búsqueda, a tu ritmo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mar:#1f8a8a; --mar-osc:#146b6b; --espuma:#eaf8f6; --arena:#fbf6ee; --arena2:#f3eadb;
+    --sol:#f2b24a; --coral:#e07a5f; --ink:#264042; --muted:#6f8486; --line:#d8e9e6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Nunito',system-ui,sans-serif}
+  body{background:var(--arena);color:var(--ink);font-size:13px;min-height:100vh;
+    background-image:
+      radial-gradient(circle at 90% 8%, rgba(242,178,74,.28) 0 90px, transparent 91px),
+      radial-gradient(circle at 10% 85%, rgba(31,138,138,.10) 0 120px, transparent 121px),
+      linear-gradient(180deg,#fbf8f2 0%, #f6f1e7 100%);
+  }
+  /* header con ola */
+  .barra{background:linear-gradient(120deg,var(--mar) 0%, #2aa6a1 100%);color:#fff;padding:18px 22px 26px;position:relative;overflow:hidden}
+  .barra::before,.barra::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.10)}
+  .barra::before{width:180px;height:180px;right:-40px;top:-70px}
+  .barra::after{width:90px;height:90px;right:120px;bottom:-30px;background:rgba(242,178,74,.25)}
+  .marca{display:flex;align-items:center;gap:12px;position:relative}
+  .logo{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;backdrop-filter:blur(2px)}
+  .barra h1{font-family:'Baloo 2',cursive;font-size:28px;line-height:1;letter-spacing:-.01em;margin:0}
+  .barra p{font-size:12px;opacity:.9;margin-top:3px;font-weight:600}
+  .ola{display:block;width:100%;height:28px;margin-top:-1px}
+  .ola path{fill:#2aa6a1}
+
+  .tabs{background:#fff8ef;border-bottom:2px solid #eadfcd;display:flex;padding:0 18px;gap:6px}
+  .tab{padding:11px 16px;cursor:pointer;font-weight:800;color:var(--muted);border-bottom:3px solid transparent;font-size:13px;border-radius:10px 10px 0 0}
+  .tab.act{color:var(--mar-osc);border-color:var(--sol);background:#fff}
+
+  .wrap{max-width:940px;margin:16px auto;padding:0 16px}
+  .oculto{display:none}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px -18px rgba(38,64,66,.35);border:1px solid #eee5d6;position:relative}
+  .card .lab{background:var(--espuma);color:var(--mar-osc);font-size:10px;font-weight:800;letter-spacing:.6px;padding:10px 10px 0;text-align:center}
+  .card .num{background:linear-gradient(180deg,var(--espuma),#fff);color:var(--ink);font-size:30px;font-weight:800;text-align:center;padding:6px 10px 14px;font-family:'Baloo 2',cursive}
+  .card::after{content:"";position:absolute;right:12px;bottom:10px;width:26px;height:26px;border-radius:50%;background:rgba(242,178,74,.18)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+  section{background:#fff;border-radius:24px;padding:16px 18px;margin-bottom:18px;box-shadow:0 10px 24px -18px rgba(38,64,66,.35);border:1px solid #eee5d6}
+  section h3{color:var(--mar-osc);font-size:14px;letter-spacing:.2px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px dashed #dbeeed;font-family:'Baloo 2',cursive;display:flex;align-items:center;gap:8px}
+  .par{display:flex;justify-content:space-between;padding:5px 0;font-size:12px}
+  .par b{color:var(--ink);background:#f6f2ea;padding:1px 8px;border-radius:999px;font-size:11px}
+  .bar-c{background:#edf4f2;height:10px;border-radius:999px;margin:2px 0 6px;overflow:hidden}
+  .bar-c i{display:block;height:100%;background:linear-gradient(90deg,var(--mar),#6ec9b8);border-radius:999px}
+
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th{background:var(--espuma);color:var(--mar-osc);font-size:10px;padding:8px 8px;text-align:left;white-space:nowrap;border-bottom:2px solid #d8e9e6}
+  td{padding:8px 8px;border-bottom:1px solid #f0e9dc}
+  tr:nth-child(even) td{background:#fcfaf6}
+  .pill{padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+  .c-Enviado{background:#DBEAFE;color:#1E3A8A}.c-Visto{background:#FEF3C7;color:#92400E}.c-Entrevista{background:#E9F8F5;color:#1F6F6A}
+  .c-Prueba{background:#FCE7F3;color:#9D174D}.c-Oferta{background:#D1FAE5;color:#065F46}.c-Contratada{background:#A7F3D0;color:#047857}
+  .c-Rechazada{background:#FEE2E2;color:#991B1B}.c-Descartada{background:#E5E7EB;color:#6B7280}.c-Sinrespuesta{background:#F3F4F6;color:#374151}
+
+  .ev{padding:9px 12px;border-radius:14px;margin-bottom:6px;font-size:11px;font-weight:600}
+  .ev-ahora{background:#fff4d6;border-left:4px solid var(--sol);color:#8a5a12}
+  .ev-prox{background:var(--espuma);color:#1f6f6a;border-left:4px solid #8fd3c8}
+  .nota{color:var(--muted);font-size:10px;margin-top:10px;font-style:italic}
+
+  @media (max-width:800px){ .cards{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="barra">
+  <div class="marca">
+    <div class="logo">🌊</div>
+    <div>
+      <h1>marea</h1>
+      <p>tu búsqueda laboral, a tu ritmo</p>
+    </div>
+  </div>
+</div>
+<svg class="ola" viewBox="0 0 1440 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,20 C120,40 240,40 360,24 C480,8 600,8 720,22 C840,36 960,36 1080,22 C1200,8 1320,8 1440,24 L1440,0 L0,0 Z"></path></svg>
+
+<div class="tabs">
+  <div class="tab act" data-t="dash">🌞 Dashboard</div>
+  <div class="tab" data-t="reg">📋 Postulaciones</div>
+</div>
+
+<div class="wrap">
+  <!-- ========== DASHBOARD ========== -->
+  <div id="dash">
+    <div class="cards">
+      <div class="card"><div class="lab">TOTAL CVS</div><div class="num">24</div></div>
+      <div class="card"><div class="lab">ESTE MES</div><div class="num">11</div></div>
+      <div class="card"><div class="lab">EN PROCESO</div><div class="num">9</div></div>
+      <div class="card"><div class="lab">PRÓX. ENTREV</div><div class="num">3</div></div>
+    </div>
+
+    <div class="grid2">
+      <section>
+        <h3>📊 Por estado</h3>
+        <div class="par"><span>Enviado</span><b>4</b></div><div class="bar-c"><i style="width:44%"></i></div>
+        <div class="par"><span>Visto</span><b>1</b></div><div class="bar-c"><i style="width:11%"></i></div>
+        <div class="par"><span>Entrevista</span><b>4</b></div><div class="bar-c"><i style="width:44%"></i></div>
+        <div class="par"><span>Prueba técnica</span><b>3</b></div><div class="bar-c"><i style="width:33%"></i></div>
+        <div class="par"><span>Oferta</span><b>0</b></div>
+        <div class="par"><span>Contratada</span><b>2</b></div><div class="bar-c"><i style="width:22%"></i></div>
+        <div class="par"><span>Rechazada</span><b>10</b></div><div class="bar-c"><i style="width:100%"></i></div>
+        <div class="par"><span>Sin respuesta</span><b>0</b></div>
+        <div class="par"><span>Descartada</span><b>0</b></div>
+        <div class="par" style="font-weight:800;border-top:2px dashed #dbeeed;margin-top:6px;padding-top:8px"><span>Total</span><b>24</b></div>
+      </section>
+      <section>
+        <h3>📣 Por canal</h3>
+        <div class="par"><span>LinkedIn</span><b>10 · 42%</b></div><div class="bar-c"><i style="width:42%"></i></div>
+        <div class="par"><span>Computrabajo</span><b>5 · 21%</b></div><div class="bar-c"><i style="width:21%"></i></div>
+        <div class="par"><span>Portal de empresa</span><b>4 · 17%</b></div><div class="bar-c"><i style="width:17%"></i></div>
+        <div class="par"><span>Email directo</span><b>2 · 8%</b></div><div class="bar-c"><i style="width:8%"></i></div>
+        <div class="par"><span>Referencia</span><b>3 · 13%</b></div><div class="bar-c"><i style="width:13%"></i></div>
+        <p class="nota">☀️ tip: lo constante gana. un CV por día también es avance.</p>
+      </section>
+    </div>
+
+    <section>
+      <h3>📅 Próximos eventos — 7 días</h3>
+      <div class="ev ev-ahora">☀️ HOY · 10:00 · Mercado Libre</div>
+      <div class="ev ev-ahora">☀️ MAÑANA · 14:30 · Globant</div>
+      <div class="ev ev-prox">🌊 vie 12 · 09:00 · Despegar</div>
+    </section>
+  </div>
+
+  <!-- ========== POSTULACIONES ========== -->
+  <div id="reg" class="oculto">
+    <section>
+      <h3>📋 Últimas postulaciones</h3>
+      <div class="table-wrap">
+      <table>
+        <tr><th>#</th><th>Empresa</th><th>Puesto</th><th>Fecha</th><th>Canal</th><th>Estado</th><th>Próx. entrevista</th></tr>
+        <tr><td>24</td><td>Mercado Libre</td><td>Project Manager</td><td>08/12/2026</td><td>LinkedIn</td><td><span class="pill c-Entrevista">Entrevista</span></td><td>09/12/2026</td></tr>
+        <tr><td>23</td><td>Globant</td><td>Marketing Ops</td><td>05/12/2026</td><td>Portal</td><td><span class="pill c-Entrevista">Entrevista</span></td><td>10/12/2026</td></tr>
+        <tr><td>22</td><td>Despegar</td><td>PM Jr</td><td>02/12/2026</td><td>LinkedIn</td><td><span class="pill c-Visto">Visto</span></td><td>12/12/2026</td></tr>
+        <tr><td>21</td><td>Ualá</td><td>Analista de proyectos</td><td>30/11/2026</td><td>Referral</td><td><span class="pill c-Enviado">Enviado</span></td><td>-</td></tr>
+      </table>
+      </div>
+      <p class="nota">Vista de ejemplo (Marea). Tu planilla real se llena desde el menú 🌊 Marea en Google Sheets.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('act'); });
+      tab.classList.add('act');
+      var target = tab.dataset.t;
+      document.getElementById('dash').classList.toggle('oculto', target !== 'dash');
+      document.getElementById('reg').classList.toggle('oculto', target !== 'reg');
+    });
+  });
+</script>
+</body>
+</html>
